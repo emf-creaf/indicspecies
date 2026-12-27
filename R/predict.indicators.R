@@ -96,9 +96,9 @@ predict.indicators<-function(object, newdata = NULL, cv = FALSE, ...) {
       ci <- as.numeric(C[i,])
       found<-rowSums(newdata[,postaxa[ci==1], drop=FALSE]>0)==sum(ci) #Is the species combination there? (for each site)
       if(length(dim(object$A))==2) {
-        stat[,i]<- found*object$A$stat[i]
-        lowerCI[,i]<- found*object$A$lowerCI[i]
-        upperCI[,i]<- found*object$A$upperCI[i]
+        stat[,i]<- found*object$A[i, "stat"]
+        lowerCI[,i]<- found*object$A[i, "lowerCI"]
+        upperCI[,i]<- found*object$A[i, "upperCI"]
       }
       else {
         stat[,i]<- found*object$A[i]
